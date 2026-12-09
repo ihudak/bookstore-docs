@@ -4,6 +4,15 @@ site_name: bookstore (internal)
 site_dir: site-internal
 exclude_docs: |
   _snippets/
+# The look that tells this portal from the public one: an always-on banner and the
+# charcoal colours (overrides/internal/), and top tabs. INHERIT merges theme keys one
+# by one but replaces lists, so features and extra_css repeat the public values in full.
+theme:
+  custom_dir: overrides/internal
+  features: [navigation.tabs, navigation.sections, navigation.top, search.suggest, content.code.copy]
+extra_css:
+  - stylesheets/extra.css
+  - stylesheets/internal.css
 nav:
   # generated: the public nav plus the internal/ sections, in the same order.
   # Add a page where that sort places it; never reorder by hand.

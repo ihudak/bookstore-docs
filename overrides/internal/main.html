@@ -1,0 +1,8 @@
+{#- Internal build only (mkdocs.internal.yml sets custom_dir to this folder).
+    The banner shows on every page, with no dismiss button, so a reader
+    always knows which portal they are on. -#}
+{% extends "base.html" %}
+
+{% block announce %}
+  <strong>Internal documentation</strong> — for the bookstore team only. Do not share these pages outside the team.
+{% endblock %}
