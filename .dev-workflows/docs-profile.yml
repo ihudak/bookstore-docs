@@ -16,12 +16,12 @@ dev_servers:
   servers:
     - space: docs
       visibility: public
-      command: "mkdocs serve -f mkdocs.yml -a 0.0.0.0:{port}"
+      command: "mkdocs serve -f mkdocs.yml -a 127.0.0.1:{port}"
       port: 8000
       base_path: /
     - space: docs
       visibility: internal
-      command: "mkdocs serve -f mkdocs.internal.yml -a 0.0.0.0:{port}"
+      command: "mkdocs serve -f mkdocs.internal.yml -a 127.0.0.1:{port}"
       port: 8001
       base_path: /
 commands:
