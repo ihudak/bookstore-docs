@@ -15,7 +15,7 @@ A single order touches up to six services, two database engines and, optionally,
 
 **For:** anyone who needs traffic to observe.
 
-The load generator (the `ingest` service) creates books, clients and stock and then shops continuously: carts, orders, payments and ratings. Start it from the web app and the services stay busy without anyone clicking. See [Run the load generator](../guides/load-generator.md).
+The load generator (the `ingest` service) creates books, clients and stock and then shops continuously: carts, orders, payments and ratings. It starts by itself shortly after a deployment, or from the web app, and the services stay busy without anyone clicking. See [Run the load generator](../guides/load-generator.md).
 
 ## Compare instrumentation options
 

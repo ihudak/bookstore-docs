@@ -82,5 +82,4 @@ nav:
     - 'v1':
       - whats-new/v1/index.md
       - whats-new/v1/maintenance.md
-    - whats-new/deprecations.md
   - support.md

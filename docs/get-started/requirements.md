@@ -36,7 +36,7 @@ On Docker Desktop, give the Kubernetes virtual machine at least this much, or so
 
 ## Dynatrace
 
-A Dynatrace environment (SaaS or Managed) and an access token, if any service runs with an agent. The token needs the **Ingest OpenTelemetry traces** and **PaaS integration - Installer download** scopes. Without an agent, Bookstore runs without Dynatrace.
+A Dynatrace environment (SaaS or Managed) and an access token, if any service runs with an agent. The token needs the **PaaS integration - Installer download** and **Ingest OpenTelemetry traces** scopes, plus **Ingest metrics**, **Ingest logs** and **Ingest events** for everything the agents send; see [Integrations](../integrations/index.md#token-scopes). Without an agent, Bookstore runs without Dynatrace.
 
 ## AWS Lambda (optional)
 

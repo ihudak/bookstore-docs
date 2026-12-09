@@ -34,6 +34,30 @@ The load generator is the `ingest` service. It creates data and shops through th
 
 In each round, the generator replaces the orders, carts and stock, places and pays for orders, and replaces the ratings. Books and clients are kept between rounds when there are enough of them.
 
+## When Bookstore starts the generator itself
+
+You don't have to start the generator after a deployment. Each time the `ingest` pod starts, a helper container in it:
+
+1. Waits about 6 minutes, then deletes all shop data: ratings, orders, carts, stock, clients and books.
+2. Waits about 6 more minutes, then starts **Endless Generation** with these settings:
+
+    | Field | Value |
+    |---|---|
+    | Vendible Books | 2000 |
+    | Non-Vendible Books | 100 |
+    | Randomly Vended Books | 50 |
+    | Clients | 1500 |
+    | ISBNs in Storage | 2000 |
+    | Books / ISBN | 0 (random) |
+    | Carts | 1000 |
+    | Not Submitted Orders | 500 |
+    | Orders to Submit | 455 |
+    | Books per ISBN | 0 (random) |
+    | Random Price | selected |
+    | Ratings | 700 |
+
+Data entered by hand therefore lasts only until the `ingest` pod next starts. To work with your own data, wait for the generator to start, then stop it and select **Clean Up**.
+
 ## Stop generating
 
 Select **Stop Generating**. The status reads *Data Generation is being stopped...* until the current step finishes, then *Data Generation is OFF*. The data stays in place.

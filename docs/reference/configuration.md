@@ -30,7 +30,7 @@ File: `k8s/configmap.yaml`.
 | `DT_INGEST_SERVER` | The same, for `ingest`. | `ingest-svc:89` |
 | `DT_WEB_SERVER` | The same, for the web app. | `web-svc:90` |
 | `DT_SERVER_PORT` | Port every service container listens on. | `8080` |
-| `VERCALL_TIMEOUT` | Seconds between the periodic calls a helper container in the `ingest` and `web` pods makes to `ingest`. | `240` |
+| `VERCALL_TIMEOUT` | Seconds between the periodic calls of the helper containers in the `ingest` and `web` pods: to the versions of `ingest`, and to the web app's screens. | `240` |
 
 ### Dynatrace
 
