@@ -35,7 +35,7 @@ kubectl logs -n bookstore <pod>
 
 | Status or log | Cause | Fix |
 |---|---|---|
-| `ImagePullBackOff`, `ErrImagePull` | The image name still holds a placeholder such as `{AGENT}`, or the cluster can't reach `ghcr.io`. | Run `./preset_deployment.sh` and redeploy; check the cluster's internet access. |
+| `ImagePullBackOff`, `ErrImagePull` | The image name still holds a placeholder such as `{AGENT}`, or the cluster can't reach `ghcr.io`. | Run `bash preset_deployment.sh` and redeploy; check the cluster's internet access. |
 | `CreateContainerConfigError` | The config map or the secret is missing. | Apply `configmap.yaml`, `config_agents.yaml` and `secret.yaml`. |
 | `Pending` | The cluster has too little CPU or memory. | Give the cluster more resources; see [Requirements](../get-started/requirements.md). |
 | `CrashLoopBackOff`, database errors in the log | The database isn't ready, or its credentials differ from the secret. | Wait a minute; if it persists, see [Change the configuration](../administration/index.md#change-the-configuration). |

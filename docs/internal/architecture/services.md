@@ -28,7 +28,7 @@ Inside the cluster every service listens on container port 8080 (`DT_SERVER_PORT
 | `ingest` | `ingest-svc:89` | 8089 | PostgreSQL | `dt_books_ingest` |
 | web app | `web-svc:90` | 4200 (`ng serve`) | — | — |
 
-`payments` and `dynapay` connect to their databases but keep no payment records there. The database names are set per service in its manifest (`DT_MYSQL_DBNAME` or `DT_PG_DBNAME`) and created by the database images' init scripts.
+The database names are set per service in its manifest (`DT_MYSQL_DBNAME` or `DT_PG_DBNAME`) and created by the database images' init scripts.
 
 ## Each service
 

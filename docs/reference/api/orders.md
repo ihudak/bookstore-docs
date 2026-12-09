@@ -13,9 +13,9 @@ The `orders` service stores orders in PostgreSQL. Every path below is on the ser
 | `GET` | `/api/v1/orders/{id}` | Get one order. `404` if there is none with that ID. | `id` in the path |
 | `GET` | `/api/v1/orders/findByEmail` | List one client's orders. | `email` query parameter |
 | `GET` | `/api/v1/orders/findByISBN` | List the orders for one book. | `isbn` query parameter |
-| `POST` | `/api/v1/orders` | Place an order at the catalogue price. If the client already has an order for the book, it is replaced. With `"completed": true`, the order is also paid. | An [order](../data-model.md#order): `email`, `isbn`, `quantity` |
+| `POST` | `/api/v1/orders` | Place an order at the catalogue price. If the client already has an order for the book, it is replaced. With `"completed": true`, the order is also paid; the body must then carry a positive `price` before `completed`, or the call returns `400`. The catalogue price replaces it. | An [order](../data-model.md#order): `email`, `isbn`, `quantity` |
 | `PUT` | `/api/v1/orders/{id}` | Replace an order. Changing `completed` from `false` to `true` pays it; from `true` to `false` returns its copies to storage. Storage must hold `quantity` copies. | `id` in the path; an order with the same `id` |
-| `POST` | `/api/v1/orders/submit` | Pay for the client's order for the book, with the quantity given. If there is none, one is created from the body. An order already paid is returned unchanged. | An order: `email`, `isbn`, `quantity` |
+| `POST` | `/api/v1/orders/submit` | Pay for the client's order for the book, with the quantity given. If there is none, one is created from the body, which must then carry a `price` at or above the catalogue price: without one the call returns `500`, and with a lower one `403`. An order already paid is returned unchanged. | An order: `email`, `isbn`, `quantity` |
 | `POST` | `/api/v1/orders/cancel` | Cancel a paid order: return `quantity` copies to storage and mark it not paid. | An order: `email`, `isbn`, `quantity` |
 | `DELETE` | `/api/v1/orders/{id}` | Delete an order. A paid order's copies don't go back to storage. | `id` in the path |
 | `DELETE` | `/api/v1/orders/delete-all` | Delete every order. | — |
@@ -44,7 +44,13 @@ Paying takes the copies out of `storage` and sends the amount—price times quan
 
 Cancelling doesn't send a refund to `payments` or DynaPay.
 
+Place the order, then pay for it:
+
 ```bash
+curl -X POST http://kubernetes.docker.internal/api/orders/api/v1/orders \
+  -H 'Content-Type: application/json' \
+  -d '{"email": "pat.brown@example.com", "isbn": "9783161484100", "quantity": 1}'
+
 curl -X POST http://kubernetes.docker.internal/api/orders/api/v1/orders/submit \
   -H 'Content-Type: application/json' \
   -d '{"email": "pat.brown@example.com", "isbn": "9783161484100", "quantity": 1}'

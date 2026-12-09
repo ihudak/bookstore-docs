@@ -7,7 +7,7 @@ order: 20
 
 ## Kubernetes cluster
 
-Any recent Kubernetes cluster that can pull images from `ghcr.io`. The installation instructions cover three:
+A Kubernetes cluster at version 1.29 or later that can pull images from `ghcr.io`. The `ingest` and `web` pods each run a helper as a native sidecar container; on older versions, those pods stay in `Init`. The installation instructions cover three:
 
 - Docker Desktop with Kubernetes enabled
 - Azure Kubernetes Service (AKS)

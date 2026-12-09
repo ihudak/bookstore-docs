@@ -37,7 +37,7 @@ File: `k8s/configmap.yaml`.
 | Key | Meaning | Shipped value |
 |---|---|---|
 | `DT_ENV_ID` | Your Dynatrace environment ID. The web app's `custom` profile also uses it. | `<tenant-id>` |
-| `DT_ENV_URL` | Your Dynatrace environment URL. An agent starts only when this and `DT_TOKEN` are set. | `<tenant-url>` |
+| `DT_ENV_URL` | Your Dynatrace environment URL. In the `agents` and `preinstrument` images, every service whose agent is `oneAgent` or `otelAgent` uses it when it starts. | `<tenant-url>` |
 | `OTEL_JAVAAGENT_DEBUG` | Turns on the OpenTelemetry Java agent's debug logging. | `true` |
 
 ### Names and resource attributes
@@ -91,7 +91,7 @@ File: `k8s/config_agents.yaml`. One key per service chooses the agent that servi
 | `otelAgent` | The OpenTelemetry Java agent. |
 | `none`, or any other value | No agent. |
 
-The agent starts only in the `agents` and `preinstrument` images, and only when `DT_ENV_URL` and `DT_TOKEN` are set. The `noagent` images ignore this setting, and the web app always runs from its `noagent` image, so `web_agent` has no effect. See [Integrations](../integrations/index.md).
+The agent starts only in the `agents` and `preinstrument` images. There, a service set to `oneAgent` or `otelAgent` always tries to start it, whatever `DT_ENV_URL` and `DT_TOKEN` hold: with `-g yes`, a `oneAgent` service that can't download OneAgent exits. Without Dynatrace, use `none`. The `noagent` images ignore this setting, and the web app always runs from its `noagent` image, so `web_agent` has no effect. See [Integrations](../integrations/index.md).
 
 ## Secret: `bookstore-secret`
 
@@ -107,7 +107,7 @@ File: `k8s/secret.yaml`. Every value is base64-encoded.
 | `DT_MONGO_PASS` | Not used by any service in this version. |
 | `DT_TOKEN` | Dynatrace API token. See [Requirements](../get-started/requirements.md) for its scopes. |
 
-The databases create their users from the same keys, so a changed user name or password applies to both sides.
+The databases take their credentials from the same keys when they are first created. Keep both user names as shipped, and change only the passwords, before the databases are first deployed: MySQL creates no user from `DT_MYSQL_USER`, and the PostgreSQL init script makes the shipped user own the databases, so any other name leaves the services unable to connect. See [Known issues](../troubleshooting/known-issues.md).
 
 ## Spring profiles
 

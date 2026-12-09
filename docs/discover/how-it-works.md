@@ -17,8 +17,8 @@ Bookstore is a set of independent services. Each one owns its own data and its o
 | `storage` | Stock: how many copies of each ISBN are available | PostgreSQL |
 | `orders` | Orders, both not yet paid and paid | PostgreSQL |
 | `ratings` | Ratings from 1 to 5, with an optional comment, given by a client to a book | MySQL |
-| `payments` | Takes payments for orders and forwards them to DynaPay; keeps no payment records | MySQL |
-| `dynapay` | DynaPay, the simulated payment provider, and its bank-information check; keeps no payment records | MySQL |
+| `payments` | Takes payments for orders and forwards them to DynaPay | MySQL |
+| `dynapay` | DynaPay, the simulated payment provider, and its bank-information check | MySQL |
 | `ingest` | The load generator and its settings | PostgreSQL |
 
 ## Who calls whom

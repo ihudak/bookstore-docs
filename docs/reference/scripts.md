@@ -5,30 +5,31 @@ type: reference
 order: 30
 ---
 
-The scripts live in the code repository's `k8s/` folder. Run them from that folder: they apply the manifests beside them by file name. Most have a Windows equivalent with the same arguments.
+The scripts live in the code repository's `k8s/` folder. Run them from that folder: they apply the manifests beside them by file name. The repository doesn't mark them executable, so run them with `bash`, as below.
 
 ## Deployment scripts
 
 | Script | Windows | What it does |
 |---|---|---|
 | `preset_deployment.sh` | — | Writes the image variant, the service type and the namespace into the manifests. Run it once before the first deployment, and again to change those choices. |
-| `restart.sh` | `restart.bat` | Deploys or redeploys Bookstore. |
+| `restart.sh` | — | Deploys or redeploys Bookstore. |
 | `delete.sh` | `delete.bat` | Removes the services, and optionally everything else. |
 | `setup_ingress.sh` | — | Installs or upgrades the `ingress-nginx` controller with Helm. |
+| — | `restart.bat` | Not a Windows form of `restart.sh`: it signs in to an AKS cluster whose names are placeholders, installs the Dynatrace Operator into the cluster, applies a `dynakube.yaml` that isn't in the folder, and never deploys the web app. Don't run it as it is. |
 | — | `redeploy.cmd` | Restarts the nine service deployments in the `bookstore` namespace, so they pick up a changed config map or a new image. It doesn't restart the web app or the databases. |
 | — | `rancher-ingress.cmd` | Forwards local port 8080 to port 80 of the ingress controller. Written for Rancher Desktop. |
 
 ### `preset_deployment.sh`
 
 ```bash
-./preset_deployment.sh -g yes -p min -f ubuntu -n bookstore
-./preset_deployment.sh -r
+bash preset_deployment.sh -g yes -p min -f ubuntu -n bookstore
+bash preset_deployment.sh -r
 ```
 
 | Flag | Values | Effect |
 |---|---|---|
 | `-g` | `yes` (default), `no`, `pre` | Image variant. `yes`: the `agents` images, which download the agents when the pod starts. `pre`: the `preinstrument` images, with the agents built in. `no`: the `noagent` images. |
-| `-p` | `min` (default), `all` | `min`: services are reachable only inside the cluster and through the ingress. `all`: every service gets an external `LoadBalancer` address. |
+| `-p` | `min` (default), `all` | `min`: services are reachable only inside the cluster and through the ingress. `all`: every service gets an external `LoadBalancer` address, and so do each service's Java debug port and both databases, whose credentials are public in the code repository. Use `all` only on a private cluster. |
 | `-f` | `ubuntu` (default), `alpine` | Base image of the services: the `latest` or the `alpine` tag. |
 | `-n` | A namespace | Namespace to deploy into. Default `bookstore`. |
 | `-r` | — | Reset the manifests to their placeholders. |
@@ -39,7 +40,7 @@ With no flags, the script applies its defaults: `-g yes -p min -f ubuntu -n book
 ### `restart.sh`
 
 ```bash
-./restart.sh [-nodb] [-web]
+bash restart.sh [-nodb] [-web]
 ```
 
 In this order, the script:
@@ -56,7 +57,7 @@ Use `-nodb` to redeploy the services without touching the databases. The databas
 ### `delete.sh`
 
 ```bash
-./delete.sh [-all]
+bash delete.sh [-all]
 ```
 
 Deletes the nine services and the web app. With `-all`, it also deletes the ingress, the databases and their persistent volume claims—and with them all data—the secret, both config maps and the namespace.
@@ -64,7 +65,7 @@ Deletes the nine services and the web app. With `-all`, it also deletes the ingr
 ### `setup_ingress.sh`
 
 ```bash
-./setup_ingress.sh
+bash setup_ingress.sh
 ```
 
 Installs `ingress-nginx` into the `ingress-nginx` namespace from the `ingress-nginx` project's Helm repository, or upgrades it if it is already there. It is the generic form of the install in step 1 of `restart.sh`.

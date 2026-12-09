@@ -32,6 +32,8 @@ The web app and the services are reached through one NGINX ingress. Install the 
 === "AKS"
 
     ```bash
+    helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+    helm repo update
     helm install ingress-nginx ingress-nginx/ingress-nginx \
       --create-namespace --namespace ingress-nginx \
       --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-load-balancer-health-probe-request-path"=/healthz
@@ -65,7 +67,7 @@ rules:
     echo -n <token> | base64 -w 0    # on macOS, leave out -w 0
     ```
 
-    The same secret holds the MySQL and PostgreSQL user names and passwords (`DT_MYSQL_USER`, `DT_MYSQL_PASS`, `DT_PG_USER`, `DT_PG_PASS`). The databases and the services both read them from here, so change them, if at all, before the databases are first deployed.
+    The same secret holds the MySQL and PostgreSQL user names and passwords (`DT_MYSQL_USER`, `DT_MYSQL_PASS`, `DT_PG_USER`, `DT_PG_PASS`). The databases and the services both read them from here. Keep both user names as shipped: any other name leaves the services unable to connect (see [Known issues](../troubleshooting/known-issues.md)). Change the passwords, if at all, before the databases are first deployed.
 
 Every key is described in the [configuration reference](../reference/configuration.md).
 
@@ -74,16 +76,19 @@ Every key is described in the [configuration reference](../reference/configurati
 `preset_deployment.sh` writes the image variant, the namespace and the service type into the deployment files. Run it once before deploying:
 
 ```bash
-./preset_deployment.sh -g yes -n bookstore
+bash preset_deployment.sh -g yes -n bookstore
 ```
 
 | Flag | Values | Effect |
 |---|---|---|
 | `-g` | `yes` (default), `no`, `pre` | `yes`: images that load OneAgent or OpenTelemetry at start, as `config_agents.yaml` says. `no`: images without agents. `pre`: images with the agent built in. |
-| `-p` | `min` (default), `all` | `min`: services are reachable only inside the cluster and through the ingress. `all`: every service gets an external `LoadBalancer` address. |
+| `-p` | `min` (default), `all` | `min`: services are reachable only inside the cluster and through the ingress. `all`: every service gets an external `LoadBalancer` address, and so do each service's Java debug port and both databases, whose credentials are public in the code repository. Use `all` only on a private cluster. |
 | `-f` | `ubuntu` (default), `alpine` | The base image flavour of the services. |
 | `-n` | a name, default `bookstore` | The namespace to deploy into. |
 | `-r` | | Reset the files to their templates. |
+
+!!! warning "No Dynatrace environment?"
+    With `-g yes`, a service whose agent is `oneAgent` downloads OneAgent from `DT_ENV_URL` when it starts. Without a reachable Dynatrace environment and a valid token, the download fails, the container exits, and the pod goes into `CrashLoopBackOff`; the shipped `config_agents.yaml` sets `oneAgent` for `books`, `orders`, `dynapay` and `ingest`. To run Bookstore without Dynatrace, use `-g no`, or set every agent in `config_agents.yaml` to `none`.
 
 ## 5. Deploy
 
@@ -101,7 +106,7 @@ kubectl apply -f web.yaml
 kubectl apply -f ingress.yaml
 ```
 
-Or let the script do it: `./restart.sh -web` applies everything above, waits 15 seconds for the databases and deploys the web app. On Windows, run `.\restart.bat -web`. The script also runs the AKS form of the Helm install of `ingress-nginx` first; where that install does not apply, it reports an error and the script carries on.
+Or let the script do it: `bash restart.sh -web` applies everything above, waits 15 seconds for the databases and deploys the web app. The script also runs the AKS form of the Helm install of `ingress-nginx` first; where that install does not apply, it reports an error and the script carries on. On Windows, run the `kubectl` commands above: `restart.bat` is not the same script (see [Scripts](../reference/scripts.md#deployment-scripts)).
 
 ## 6. Check the installation
 

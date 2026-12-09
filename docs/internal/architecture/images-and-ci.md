@@ -33,7 +33,7 @@ All images are published to the GitHub container registry under `ghcr.io/ihudak`
 
 The web app and the database images have no `noble` tag, and the web app has no agent variants. `preset_deployment.sh` writes the variant and the `latest` or `alpine` tag into the manifests.
 
-The entry point of the `agents` base image sends a deployment event, then starts the JAR with the agent that `AGENT` names, if `DT_ENV_URL` and `DT_TOKEN` are set; otherwise it starts the JAR without an agent.
+The entry point of the `agents` base image sends a deployment event, then starts the JAR with the agent that `AGENT` names, or without one when `AGENT` is unset or `none`. It tests only that `DT_ENV_URL` and `DT_TOKEN` are defined, which the manifests always make them, so a `oneAgent` service whose OneAgent download fails exits.
 
 ## Workflows
 

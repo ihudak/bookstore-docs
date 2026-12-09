@@ -28,7 +28,7 @@ data:
   ratings_agent: none       # no agent
 ```
 
-An agent starts only when `DT_ENV_URL` in the config map and `DT_TOKEN` in the secret are set. Then:
+In the `agents` and `preinstrument` images, a service set to `oneAgent` or `otelAgent` starts its agent with `DT_ENV_URL` from the config map and `DT_TOKEN` from the secret, whether or not they hold real values; with `-g yes`, a `oneAgent` service that can't download OneAgent exits. Without a Dynatrace environment, set the agents to `none`. With both set:
 
 - **OneAgent** connects to your environment with the token.
 - **The OpenTelemetry Java agent** sends traces, metrics and logs over OTLP to `<DT_ENV_URL>/api/v2/otlp`, with the token as its API token.

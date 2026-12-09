@@ -49,13 +49,16 @@ Without the `id`, the call returns `200` but removes nothing. **Delete All** wor
 
 **What happens:** the screen's heading reads **Create Rating**, although it changes the existing rating.
 
-## A different PostgreSQL user name breaks a fresh database
+## A different database user name breaks the databases
 
-**Where:** `DT_PG_USER` in `secret.yaml`.
+**Where:** `DT_MYSQL_USER` and `DT_PG_USER` in `secret.yaml`.
 
-**What happens:** the PostgreSQL image's init script makes the user name shipped in `secret.yaml` own the service databases. With any other `DT_PG_USER`, a new PostgreSQL fails its init and doesn't start.
+**What happens:**
 
-**Workaround:** keep the shipped `DT_PG_USER`, and change only `DT_PG_PASS`.
+- MySQL creates no user from `DT_MYSQL_USER`. With any other name, the five MySQL services can't connect.
+- The PostgreSQL image's init script makes the user name shipped in `secret.yaml` own the service databases. With any other `DT_PG_USER`, a new PostgreSQL fails its init and doesn't start.
+
+**Workaround:** keep both shipped user names, and change only `DT_MYSQL_PASS` and `DT_PG_PASS`.
 
 ## Duplicates return a server error
 

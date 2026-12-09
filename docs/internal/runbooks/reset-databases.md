@@ -19,7 +19,7 @@ This deletes all data, irreversibly. To empty the shop without touching the data
 ## Checks
 
 1. Confirm nobody needs the data. Nothing backs it up.
-2. Check the credentials in `secret.yaml`. Keep `DT_PG_USER` as shipped: the PostgreSQL init script makes that user own the databases, and a fresh PostgreSQL with another user fails its init.
+2. Check the credentials in `secret.yaml`. Keep `DT_MYSQL_USER` and `DT_PG_USER` as shipped: MySQL creates no user from `DT_MYSQL_USER`, so another name leaves the MySQL services unable to connect; the PostgreSQL init script makes the shipped user own the databases, so a fresh PostgreSQL with another user fails its init.
 
 ## Steps
 
@@ -44,7 +44,7 @@ This deletes all data, irreversibly. To empty the shop without touching the data
     kubectl rollout restart deployment -n bookstore
     ```
 
-4. Check that every service answers `OK` in `GET /api/v1/version` on `ingest`. Its record counts read `0` until the load generator starts, about 12 minutes after `ingest` restarted.
+4. Check `GET /api/v1/version` on `ingest`: every other service's row reads `OK`, and `ingest`'s own row shows the load generator's status. The record counts read `0` until the load generator starts, about 12 minutes after `ingest` restarted.
 
 ## Rollback
 

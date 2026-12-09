@@ -31,5 +31,5 @@ Bookstore is a demo for observability. A trace that crosses more than one databa
 - Records refer to each other by value, by email address and ISBN, with no foreign keys across services. Deleting a book or a client leaves carts, orders and ratings that name it.
 - Two database servers to run, each a single pod on a 2 GiB persistent volume claim, with no replication or backup.
 - Schema changes apply themselves on start, and only additively: a renamed or dropped column stays in the database.
-- The PostgreSQL init script makes a fixed user own the databases. A `DT_PG_USER` other than the shipped one makes a fresh PostgreSQL fail its init.
+- The PostgreSQL init script makes a fixed user own the databases. A `DT_PG_USER` other than the shipped one makes a fresh PostgreSQL fail its init, and a `DT_MYSQL_USER` other than the shipped one leaves the MySQL services unable to connect.
 - H2 in tests doesn't exercise either engine's dialect.

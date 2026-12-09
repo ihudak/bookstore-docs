@@ -30,15 +30,23 @@ while IFS= read -r hit; do
   fail forbidden "$hit"
 done < <(
   grep -rnoiE --include='*.md' \
-    'SecurityController|ConfigModel|/api/v1/config|dt\.(failure|slowdown|crash|work\.hard|simulate)|\bfault|unhealthy|storefront|amd808|tac886|mcp\.json' docs/
-  grep -rnow --include='*.md' 'configs' docs/
+    'SecurityController|ConfigController|ConfigModel|/api/v1/config|dt\.(failure|slowdown|crash|work\.hard|simulate)|\bfault|failure rate|unhealthy|storefront|amd808|tac886|mcp\.json' docs/
+  grep -rnoiw --include='*.md' 'configs' docs/
 )
 
-# 3. secret — no value of the code repository's k8s secret, raw or decoded.
-n=$(git -C "$CODE_REPO" show origin/master:k8s/secret.yaml 2>/dev/null | "$MKPY" -c '
-import sys, base64, subprocess, yaml
+# 3. secret — no value of the code repository's k8s secret, raw or decoded, and no
+#    password default from its application*.properties. Fails when the code repository
+#    can't be read, so a missing clone never passes as clean.
+if ! secret_yaml=$(git -C "$CODE_REPO" show origin/master:k8s/secret.yaml 2>/dev/null) || [ -z "$secret_yaml" ]; then
+  fail secret "cannot read origin/master:k8s/secret.yaml in $CODE_REPO (set BOOKSTORE_REPO)"
+else
+  props=$(git -C "$CODE_REPO" ls-tree -r --name-only origin/master 2>/dev/null \
+    | grep -E 'src/main/resources/application[^/]*\.properties$' \
+    | while IFS= read -r f; do git -C "$CODE_REPO" show "origin/master:$f"; done)
+  n=$(SECRET_YAML="$secret_yaml" PROPS="$props" "$MKPY" -c '
+import os, re, base64, subprocess, yaml
 values = []
-for doc in yaml.safe_load_all(sys.stdin):
+for doc in yaml.safe_load_all(os.environ["SECRET_YAML"]):
     if not isinstance(doc, dict):
         continue
     for key in ("data", "stringData"):
@@ -54,11 +62,21 @@ for doc in yaml.safe_load_all(sys.stdin):
                         values.append(d)
                 except Exception:
                     pass
-found = sum(1 for v in values
+for default in re.findall(r"\$\{[A-Z_]*(?:PASS|PWD|TOKEN|SECRET)[A-Z_]*:([^}]+)\}", os.environ["PROPS"]):
+    if len(default.strip()) >= 8:
+        values.append(default.strip())
+if not values:
+    raise SystemExit("no values to check")
+found = sum(1 for v in set(values)
             if subprocess.run(["grep", "-rqF", "--include=*.md", "--", v, "docs/"]).returncode == 0)
 print(found)
-')
-[ "${n:-0}" != "0" ] && fail secret "${n} secret value(s) found"
+' 2>/dev/null)
+  case "$n" in
+    0) ;;
+    ''|*[!0-9]*) fail secret "the secret check could not run" ;;
+    *) fail secret "${n} secret value(s) found" ;;
+  esac
+fi
 
 # 4. nav — the public nav equals the internal nav without its internal block.
 nav_diff=$("$MKPY" -c '

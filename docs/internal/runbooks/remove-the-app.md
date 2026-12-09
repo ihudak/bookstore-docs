@@ -24,13 +24,13 @@ order: 40
 1. Remove the services and the web app, keeping data, configuration and the namespace:
 
     ```bash
-    ./delete.sh
+    bash delete.sh
     ```
 
 2. To remove everything else too—the ingress, the databases with their volumes, the secret, both config maps and the namespace:
 
     ```bash
-    ./delete.sh -all
+    bash delete.sh -all
     kubectl get namespace bookstore     # wait until it is gone
     ```
 
@@ -43,5 +43,5 @@ order: 40
 
 ## Rollback
 
-- **After step 1:** `./restart.sh -nodb -web` brings the services back on the kept data.
+- **After step 1:** `bash restart.sh -nodb -web` brings the services back on the kept data.
 - **After step 2:** reinstall from scratch; see [Install Bookstore](../../get-started/install.md). The data is gone.

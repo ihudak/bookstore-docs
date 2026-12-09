@@ -21,11 +21,11 @@ order: 10
 
 ## Steps
 
-1. Update the code repository: `git pull`. If the manifests still hold placeholders such as `{AGENT}`, run `./preset_deployment.sh` with the deployment's flags.
+1. Update the code repository: `git pull`. If the manifests still hold placeholders such as `{AGENT}`, run `bash preset_deployment.sh` with the deployment's flags.
 2. Apply the changes, leaving the databases alone:
 
     ```bash
-    ./restart.sh -nodb -web
+    bash restart.sh -nodb -web
     ```
 
 3. If only a config map or the secret changed, or a new release was published under `latest`, restart the deployments so they read the change and pull the image again:
@@ -37,7 +37,7 @@ order: 10
     The manifests set no pull policy, so Kubernetes pulls again only for `latest`; with the `alpine` tag, it keeps the image it has. To move an `alpine` deployment to a new release, put the release's tag, such as `v1.9.1-alpine`, in the manifests' `image:` lines and apply them.
 
 4. Wait for the rollout: `kubectl wait --for=condition=available deployment --all -n bookstore --timeout=10m`.
-5. Check every service answers `OK` in `GET /api/v1/version` on `ingest`, with the expected version.
+5. Check `GET /api/v1/version` on `ingest`: every other service's row reads `OK` with the expected version, and `ingest`'s own row shows the load generator's status.
 
 ## Rollback
 

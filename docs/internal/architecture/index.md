@@ -14,7 +14,7 @@ Bookstore is one Gradle multi-project build of nine Spring Boot services and two
 
 | Module | Kind | Holds |
 |---|---|---|
-| `common` | Library | Models shared across services, such as `Book`, `Client`, `Storage`, `Payment`, `DynaPay` and `Version`, and the controller base class. |
+| `common` | Library | Models shared across services, such as `Book`, `Client`, `Storage`, `Payment`, `DynaPay` and `Version`. |
 | `exceptions` | Library | The exception classes, each mapped to an HTTP status; see [Error codes](../../reference/errors.md). |
 | `clients`, `books`, `carts`, `storage`, `orders`, `ratings`, `payments`, `dynapay`, `ingest` | Spring Boot services | One REST API each; see [Services](services.md). |
 | `web/` | Angular app | The web app. Built with `npm`, not Gradle. |

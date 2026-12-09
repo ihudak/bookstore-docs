@@ -13,7 +13,7 @@ Run the commands on this page from the code repository's `k8s/` folder.
 
 ## Namespace
 
-Everything runs in the `bookstore` namespace, except the ingress controller, which runs in `ingress-nginx`. To use another namespace, run `./preset_deployment.sh -n <namespace>` before deploying; see [Scripts](../reference/scripts.md#preset_deploymentsh).
+Everything runs in the `bookstore` namespace, except the ingress controller, which runs in `ingress-nginx`. To use another namespace, run `bash preset_deployment.sh -n <namespace>` before deploying; see [Scripts](../reference/scripts.md#preset_deploymentsh).
 
 ```bash
 kubectl get pods -n bookstore
@@ -28,9 +28,9 @@ Data is deleted when:
 - the `ingest` pod starts: about 6 minutes later, it deletes all shop data, and about 6 minutes after that it starts the load generator, which keeps creating new data until stopped. See [Run the load generator](../guides/load-generator.md#when-bookstore-starts-the-generator-itself).
 - someone starts the load generator, or selects **Clean Up** on its screen;
 - someone selects **Delete All** on a screen, or calls a `delete-all` endpoint;
-- `./delete.sh -all` deletes the databases and their volume claims.
+- `bash delete.sh -all` deletes the databases and their volume claims.
 
-To redeploy the services without touching the databases, run `./restart.sh -nodb -web`.
+To redeploy the services without touching the databases, run `bash restart.sh -nodb -web`.
 
 ## Change the configuration
 
@@ -57,13 +57,13 @@ With the web app on another host, also set `DT_ACTIVE_WEB_ENV` to `custom` and `
 To remove the services and the web app, keeping the data, the configuration and the namespace:
 
 ```bash
-./delete.sh
+bash delete.sh
 ```
 
 To remove everything, data included:
 
 ```bash
-./delete.sh -all
+bash delete.sh -all
 ```
 
 The ingress controller stays. To remove it too: `helm uninstall ingress-nginx -n ingress-nginx`.
