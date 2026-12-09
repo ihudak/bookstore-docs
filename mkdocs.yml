@@ -33,7 +33,7 @@ nav:
   # generated: each section's pages sorted by frontmatter order, then title.
   # Add a page where that sort places it; never reorder by hand.
   - index.md
-  - 'What is bookstore':
+  - 'What is Bookstore':
     - discover/index.md
     - discover/how-it-works.md
     - discover/use-cases.md

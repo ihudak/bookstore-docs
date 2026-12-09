@@ -8,7 +8,7 @@ nav:
   # generated: the public nav plus the internal/ sections, in the same order.
   # Add a page where that sort places it; never reorder by hand.
   - index.md
-  - 'What is bookstore':
+  - 'What is Bookstore':
     - discover/index.md
     - discover/how-it-works.md
     - discover/use-cases.md
