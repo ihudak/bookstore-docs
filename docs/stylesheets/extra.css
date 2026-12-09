@@ -1,0 +1,7 @@
+/* Brand colours for the bookstore portal, applied by /docs-brand. A rebrand replaces this block only. */
+:root > * {
+  --md-primary-fg-color:        #0D6EFD;
+  --md-primary-fg-color--light: #599BFE;
+  --md-primary-fg-color--dark:  #024DBC;
+  --md-accent-fg-color:         #C92A2A;
+}

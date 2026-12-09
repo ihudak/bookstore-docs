@@ -1,0 +1,7 @@
+# Product terms Vale should not flag as misspellings.
+# Add terms by hand — one per line, regex-escaped.
+[Bb]ookstore
+[Ff]rontmatter
+[Hh]ostnames?
+[Rr]unbooks?
+[Ww]alkthroughs?

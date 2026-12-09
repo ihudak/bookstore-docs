@@ -1,0 +1,54 @@
+# Internal build: the same content source as mkdocs.yml, publishing internal/ too.
+INHERIT: mkdocs.yml
+site_name: bookstore (internal)
+site_dir: site-internal
+exclude_docs: |
+  _snippets/
+nav:
+  # generated: the public nav plus the internal/ sections, in the same order.
+  # Add a page where that sort places it; never reorder by hand.
+  - index.md
+  - 'What is bookstore':
+    - discover/index.md
+    - discover/how-it-works.md
+    - discover/use-cases.md
+    - discover/roles.md
+    - discover/glossary.md
+  - 'Get started':
+    - get-started/index.md
+    - get-started/requirements.md
+    - get-started/install.md
+  - 'Guides':
+    - guides/index.md
+  - 'Reference':
+    - reference/index.md
+    - 'API reference':
+      - reference/api/index.md
+    - reference/configuration.md
+    - reference/cli.md
+    - reference/data-model.md
+    - reference/limits.md
+    - reference/errors.md
+  - 'Integrations':
+    - integrations/index.md
+  - 'Administration':
+    - administration/index.md
+  - 'Troubleshooting':
+    - troubleshooting/index.md
+    - troubleshooting/faq.md
+    - troubleshooting/known-issues.md
+  - 'What''s new':
+    - whats-new/index.md
+    - 'v1':
+      - whats-new/v1/index.md
+      - whats-new/v1/maintenance.md
+    - whats-new/deprecations.md
+  - support.md
+  - 'Internal documentation':
+    - internal/index.md
+    - 'Architecture':
+      - internal/architecture/index.md
+    - 'Decision records':
+      - internal/decisions/index.md
+    - 'Runbooks':
+      - internal/runbooks/index.md

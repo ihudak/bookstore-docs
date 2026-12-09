@@ -1,0 +1,71 @@
+# Public build. strict: true plus validation.nav are gate 1: a public page linking into internal/ fails the build.
+site_name: bookstore
+strict: true
+theme:
+  name: material
+  features: [navigation.sections, navigation.top, search.suggest, content.code.copy]
+  palette:
+    primary: custom
+    accent: custom
+  logo: assets/favicon.ico
+  favicon: assets/favicon.ico
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc: { permalink: true }
+  # Fragments under docs/_snippets are read off the filesystem, so they stay includable
+  # although exclude_docs below drops them from the build. Keep both halves of this pairing:
+  # without the exclusion every fragment would render as a standalone page.
+  - pymdownx.snippets: { base_path: [docs/_snippets] }
+  - pymdownx.superfences
+  - pymdownx.tabbed: { alternate_style: true }
+exclude_docs: |
+  internal/
+  _snippets/
+validation:
+  nav:
+    omitted_files: warn
+    absolute_links: warn
+extra_css:
+  - stylesheets/extra.css
+nav:
+  # generated: each section's pages sorted by frontmatter order, then title.
+  # Add a page where that sort places it; never reorder by hand.
+  - index.md
+  - 'What is bookstore':
+    - discover/index.md
+    - discover/how-it-works.md
+    - discover/use-cases.md
+    - discover/roles.md
+    - discover/glossary.md
+  - 'Get started':
+    - get-started/index.md
+    - get-started/requirements.md
+    - get-started/install.md
+  - 'Guides':
+    - guides/index.md
+  - 'Reference':
+    - reference/index.md
+    - 'API reference':
+      - reference/api/index.md
+    - reference/configuration.md
+    - reference/cli.md
+    - reference/data-model.md
+    - reference/limits.md
+    - reference/errors.md
+  - 'Integrations':
+    - integrations/index.md
+  - 'Administration':
+    - administration/index.md
+  - 'Troubleshooting':
+    - troubleshooting/index.md
+    - troubleshooting/faq.md
+    - troubleshooting/known-issues.md
+  - 'What''s new':
+    - whats-new/index.md
+    - 'v1':
+      - whats-new/v1/index.md
+      - whats-new/v1/maintenance.md
+    - whats-new/deprecations.md
+  - support.md
