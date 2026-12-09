@@ -33,7 +33,7 @@ nav:
   # generated: each section's pages sorted by frontmatter order, then title.
   # Add a page where that sort places it; never reorder by hand.
   - index.md
-  - 'What is bookstore':
+  - 'What is Bookstore':
     - discover/index.md
     - discover/how-it-works.md
     - discover/use-cases.md
@@ -45,14 +45,29 @@ nav:
     - get-started/install.md
   - 'Guides':
     - guides/index.md
+    - guides/books.md
+    - guides/clients.md
+    - guides/storage.md
+    - guides/carts.md
+    - guides/orders.md
+    - guides/ratings.md
+    - guides/load-generator.md
   - 'Reference':
     - reference/index.md
     - 'API reference':
       - reference/api/index.md
+      - reference/api/clients.md
+      - reference/api/books.md
+      - reference/api/carts.md
+      - reference/api/storage.md
+      - reference/api/orders.md
+      - reference/api/payments.md
+      - reference/api/dynapay.md
+      - reference/api/ratings.md
+      - reference/api/ingest.md
     - reference/configuration.md
-    - reference/cli.md
+    - reference/scripts.md
     - reference/data-model.md
-    - reference/limits.md
     - reference/errors.md
   - 'Integrations':
     - integrations/index.md
@@ -67,5 +82,4 @@ nav:
     - 'v1':
       - whats-new/v1/index.md
       - whats-new/v1/maintenance.md
-    - whats-new/deprecations.md
   - support.md
