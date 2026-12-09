@@ -1,0 +1,46 @@
+name: docs
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-docs.txt
+      # Vale is a single static binary, not a pip package, so it is installed explicitly.
+      # Pinned to the release current when this repository was scaffolded; bump deliberately.
+      - name: Install Vale
+        run: |
+          curl -sSfL "https://github.com/vale-cli/vale/releases/download/v3.30.0/vale_3.30.0_Linux_64-bit.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin vale
+      - name: Build public site
+        run: mkdocs build --strict -f mkdocs.yml
+      - name: Build internal site
+        run: mkdocs build --strict -f mkdocs.internal.yml
+      - name: Gate 2 — no internal marker in the public build
+        run: |
+          if grep -rl 'docs-visibility: internal' site/; then
+            echo "::error::internal content reached the public build"
+            exit 1
+          fi
+      # images.policy is in-repo: the path is images.root and the threshold images.max_bytes
+      # (307200 bytes, rendered as +300k) from .dev-workflows/docs-profile.yml.
+      - name: Image size budget
+        run: |
+          if [ ! -d docs/assets ]; then
+            echo "docs/assets does not exist yet: no committed image to budget"
+            exit 0
+          fi
+          find docs/assets -type f -size +300k -print -exec false {} + \
+            || { echo "::error::image over the 300 KB budget"; exit 1; }
+      # `vale sync` downloads the packages .vale.ini names; they are not committed.
+      # `vale docs/` is run bare: its exit code IS the gate.
+      - name: Vale
+        run: |
+          vale sync
+          vale docs/

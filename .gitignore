@@ -1,0 +1,8 @@
+# Build outputs: both builds write here, and CI rebuilds them from source.
+/site/
+/site-internal/
+# Vale packages that `vale sync` downloads into StylesPath. Only the project vocabulary under styles/config/ is committed.
+/styles/*
+!/styles/config/
+# /docs-serve's pid/port record. The profile beside it is committed, so never ignore the directory.
+/.dev-workflows/docs-serve.state.json

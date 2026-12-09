@@ -1,0 +1,37 @@
+schema_version: 1
+generator: mkdocs-material              # informational; consumers go through commands.* and dev_servers.*
+repo:
+  name: ihudak/bookstore-docs
+source_repos:                           # the code repositories this portal documents (/docs-audit's coverage denominator)
+  - { name: bookstore, path: /home/ihudak/dev/demo/bookstore, origin: "git@github.com:ihudak/bookstore.git" }
+spaces:
+  - id: docs
+    content_root: docs
+    snippet_root: docs/_snippets
+    base_path: /
+builds:
+  - { id: public,   config: mkdocs.yml,          command: "mkdocs build --strict -f mkdocs.yml",          out: site,          visibility: public }
+  - { id: internal, config: mkdocs.internal.yml, command: "mkdocs build --strict -f mkdocs.internal.yml", out: site-internal, visibility: internal }
+dev_servers:
+  servers:
+    - space: docs
+      visibility: public
+      command: "mkdocs serve -f mkdocs.yml -a 0.0.0.0:{port}"
+      port: 8000
+      base_path: /
+    - space: docs
+      visibility: internal
+      command: "mkdocs serve -f mkdocs.internal.yml -a 0.0.0.0:{port}"
+      port: 8001
+      base_path: /
+commands:
+  build: "mkdocs build --strict -f mkdocs.yml"
+  lint: "vale docs/"
+frontmatter:                            # pointers only, never a copy of the rules
+  owned_by_skill: docs-frontmatter
+  changelog_guidelines: references/docs-profiles/changelog-guidelines.md
+  default_owners: references/docs-profiles/default-owners.txt
+images:
+  policy: in-repo
+  root: docs/assets
+  max_bytes: 307200
