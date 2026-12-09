@@ -15,8 +15,8 @@ Each service owns its records and its own database. Records refer to each other 
 | [Storage](#storage) | `storage` | PostgreSQL |
 | [Order](#order) | `orders` | PostgreSQL |
 | [Rating](#rating) | `ratings` | MySQL |
-| [Payment](#payment) | `payments`, `dynapay` | None |
-| [Version](#version) | every service | None |
+| [Payment](#payment) | `payments`, `dynapay` | Not stored |
+| [Version](#version) | every service | Not stored |
 | [Setting](#setting) | `ingest` | PostgreSQL |
 
 Every record with an `id` gets it from the database when it is created. Omit `id` when you create a record, and send it when you replace one.

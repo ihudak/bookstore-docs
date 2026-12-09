@@ -5,7 +5,7 @@ type: reference
 order: 70
 ---
 
-DynaPay is the simulated payment gateway. It has no database, and only `payments` calls it. Its path is on the service itself; through the ingress, prefix it with `/api/dynapay`.
+DynaPay is the simulated payment gateway. It keeps no payment records, and only `payments` calls it. Its path is on the service itself; through the ingress, prefix it with `/api/dynapay`.
 
 | Method | Path | Purpose | Body / parameters |
 |---|---|---|---|

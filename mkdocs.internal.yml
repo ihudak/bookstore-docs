@@ -62,7 +62,17 @@ nav:
     - internal/index.md
     - 'Architecture':
       - internal/architecture/index.md
+      - internal/architecture/services.md
+      - internal/architecture/build-and-test.md
+      - internal/architecture/images-and-ci.md
     - 'Decision records':
       - internal/decisions/index.md
+      - internal/decisions/0001-rest-calls-between-services.md
+      - internal/decisions/0002-two-database-engines.md
+      - internal/decisions/0003-agent-selected-per-service.md
     - 'Runbooks':
       - internal/runbooks/index.md
+      - internal/runbooks/redeploy.md
+      - internal/runbooks/reset-databases.md
+      - internal/runbooks/shell-into-a-pod.md
+      - internal/runbooks/remove-the-app.md

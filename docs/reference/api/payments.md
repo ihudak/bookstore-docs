@@ -5,7 +5,7 @@ type: reference
 order: 60
 ---
 
-The `payments` service has no database. It takes a payment from `orders` and forwards it to [DynaPay](dynapay.md). Its path is on the service itself; through the ingress, prefix it with `/api/payments`.
+The `payments` service keeps no payment records. It takes a payment from `orders` and forwards it to [DynaPay](dynapay.md). Its path is on the service itself; through the ingress, prefix it with `/api/payments`.
 
 | Method | Path | Purpose | Body / parameters |
 |---|---|---|---|

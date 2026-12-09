@@ -49,6 +49,14 @@ Without the `id`, the call returns `200` but removes nothing. **Delete All** wor
 
 **What happens:** the screen's heading reads **Create Rating**, although it changes the existing rating.
 
+## A different PostgreSQL user name breaks a fresh database
+
+**Where:** `DT_PG_USER` in `secret.yaml`.
+
+**What happens:** the PostgreSQL image's init script makes the user name shipped in `secret.yaml` own the service databases. With any other `DT_PG_USER`, a new PostgreSQL fails its init and doesn't start.
+
+**Workaround:** keep the shipped `DT_PG_USER`, and change only `DT_PG_PASS`.
+
 ## Duplicates return a server error
 
 **Where:** creating a book with an ISBN already in the catalogue, or a client with an email address already registered.

@@ -1,6 +1,6 @@
 ---
 title: Architecture
-description: How bookstore is built—components, boundaries, and data flow.
+description: How Bookstore is built—its Gradle modules, the path a request takes from the browser to the databases, and how the services call each other.
 type: explanation
 audience: engineering
 visibility: internal
@@ -8,8 +8,66 @@ order: 10
 ---
 <!-- docs-visibility: internal -->
 
-The system as it is today: components, the boundaries between them, what crosses each boundary, and where state lives.
+Bookstore is one Gradle multi-project build of nine Spring Boot services and two shared libraries, plus an Angular web app, deployed to one Kubernetes namespace.
 
-**What belongs here:** structure and rationale that a new engineer needs before reading code, with a diagram wherever a diagram is what is actually being described.
+## Modules
 
-**What does not:** decisions and their alternatives—those are `internal/decisions/`, where they can be dated and superseded. An architecture page that carries its own history stops describing the present.
+| Module | Kind | Holds |
+|---|---|---|
+| `common` | Library | Models shared across services, such as `Book`, `Client`, `Storage`, `Payment`, `DynaPay` and `Version`, and the controller base class. |
+| `exceptions` | Library | The exception classes, each mapped to an HTTP status; see [Error codes](../../reference/errors.md). |
+| `clients`, `books`, `carts`, `storage`, `orders`, `ratings`, `payments`, `dynapay`, `ingest` | Spring Boot services | One REST API each; see [Services](services.md). |
+| `web/` | Angular app | The web app. Built with `npm`, not Gradle. |
+
+Each service has the same package layout under `com.dynatrace.<service>`:
+
+| Package | Holds |
+|---|---|
+| `controller/` | `@RestController` classes: the REST endpoints and `VersionController`. |
+| `repository/` | JPA repositories for the service's own tables, and clients for the services it calls, each with its own `RestTemplate`. |
+| `model/` | Entities and the local copies of other services' models. |
+| `config/` | `WebConfig`, which allows cross-origin calls from any origin with any method, so the browser can call every service directly. `ingest` adds `AsyncConfiguration` for its parallel version calls. |
+
+## Request paths
+
+```text
+browser ──► ingress ──► /              ──► web-svc:90     (Angular app)
+        └─► ingress ──► /api/<svc>/... ──► <svc>-svc:8x    ──► MySQL or PostgreSQL
+                                             │
+                                             └─► other services (RestTemplate, HTTP)
+```
+
+1. The browser loads the Angular app from `web-svc` through the ingress at `/`.
+2. The app calls the services' APIs from the browser, through the ingress at `/api/<service>/`. The ingress strips `/api/<service>` and forwards the rest, so `/api/books/api/v1/books` reaches `books` as `/api/v1/books`.
+3. A service reads and writes its own database and calls other services directly over HTTP, by Kubernetes service name, without going through the ingress.
+
+## Calls between services
+
+Services call each other synchronously with Spring's `RestTemplate`. Each target's address comes from a config map key, such as `DT_BOOKS_SERVER=books-svc:82`, with a `localhost:<port>` default for running without Kubernetes. See [0001: REST calls between services](../decisions/0001-rest-calls-between-services.md).
+
+| Caller | Calls | Why |
+|---|---|---|
+| `carts` | `books`, `clients` | Check that the book and the client exist. |
+| `storage` | `books` | Check that the book exists. |
+| `ratings` | `books`, `clients` | Check that the book and the client exist. |
+| `orders` | `books`, `clients`, `storage`, `payments` | Check the book, its price and whether it is vendible, check the client, take and return copies, pay. |
+| `payments` | `dynapay` | Forward the payment. |
+| `dynapay` | AWS Lambda, optionally | Check bank information when `DT_BANK_CHECK` is `lambda`. |
+| `ingest` | every other service | Create data, shop, delete data, collect versions. |
+| web app | every service except `payments` and `dynapay` | The screens. |
+
+No call sets a timeout or retries. A slow service holds its callers' threads, and a failed call usually surfaces as a `500` from the caller.
+
+## Data
+
+Each service owns its own database on one of two shared database servers; see [0002: Two database engines](../decisions/0002-two-database-engines.md). Hibernate creates and updates the schemas (`ddl-auto=update`); the repository has no migration scripts.
+
+## Observability
+
+The same service image can start with OneAgent, with the OpenTelemetry Java agent or with neither, chosen per service at deployment; see [0003: Agent selected per service](../decisions/0003-agent-selected-per-service.md) and [Images and CI](images-and-ci.md).
+
+## In this section
+
+- [Services](services.md): each service's ports, database, calls and the load generator's flow.
+- [Build and test](build-and-test.md): building, testing and running locally.
+- [Images and CI](images-and-ci.md): the images, the workflows and the release process.
