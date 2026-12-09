@@ -1,0 +1,15 @@
+/* Internal build only, loaded after docs/stylesheets/extra.css so it wins over the brand colours.
+   A charcoal header and tab bar, and an amber banner, set the internal portal apart from the
+   blue public one. Contrast (WCAG 2.2): white on #343A40 is 11.5:1; #212529 on #FFD43B is 10.8:1. */
+:root > * {
+  --md-primary-fg-color:        #343A40;
+  --md-primary-fg-color--light: #6C757D;
+  --md-primary-fg-color--dark:  #212529;
+  /* Links keep the brand blue (4.5:1 on white): charcoal links would read as body text. */
+  --md-typeset-a-color:         #0D6EFD;
+}
+
+.md-banner {
+  color: #212529;
+  background-color: #FFD43B;
+}
