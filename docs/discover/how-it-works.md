@@ -47,7 +47,7 @@ A client has at most one order per book: ordering the same book again updates th
 
 ## The load generator
 
-The `ingest` service plays the part of many shoppers at once. It creates books, clients and stock, fills carts, places, submits and cancels orders and posts ratings, by calling the same APIs the web app uses. That traffic is what makes Bookstore worth observing.
+The `ingest` service plays the part of many shoppers at once. It creates books, clients and stock, fills carts, places and pays for orders and posts ratings, by calling the same APIs the web app uses. That traffic is what makes Bookstore worth observing.
 
 ## Observability
 

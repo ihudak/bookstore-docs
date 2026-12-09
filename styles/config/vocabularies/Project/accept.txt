@@ -5,3 +5,5 @@
 [Hh]ostnames?
 [Rr]unbooks?
 [Ww]alkthroughs?
+ISBNs?
+[Uu]nvend

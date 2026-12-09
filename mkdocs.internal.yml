@@ -20,6 +20,13 @@ nav:
     - get-started/install.md
   - 'Guides':
     - guides/index.md
+    - guides/books.md
+    - guides/clients.md
+    - guides/storage.md
+    - guides/carts.md
+    - guides/orders.md
+    - guides/ratings.md
+    - guides/load-generator.md
   - 'Reference':
     - reference/index.md
     - 'API reference':
