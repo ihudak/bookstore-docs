@@ -56,10 +56,18 @@ nav:
     - reference/index.md
     - 'API reference':
       - reference/api/index.md
+      - reference/api/clients.md
+      - reference/api/books.md
+      - reference/api/carts.md
+      - reference/api/storage.md
+      - reference/api/orders.md
+      - reference/api/payments.md
+      - reference/api/dynapay.md
+      - reference/api/ratings.md
+      - reference/api/ingest.md
     - reference/configuration.md
-    - reference/cli.md
+    - reference/scripts.md
     - reference/data-model.md
-    - reference/limits.md
     - reference/errors.md
   - 'Integrations':
     - integrations/index.md

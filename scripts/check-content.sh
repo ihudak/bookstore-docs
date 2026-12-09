@@ -72,9 +72,9 @@ print("" if pub == internal else "public and internal navs differ outside the in
 ')
 [ -n "$nav_diff" ] && fail nav "$nav_diff"
 
-# 5. build — both portals build strictly.
+# 5. build — both portals build strictly. No -q: it hides the warnings --strict counts, and the build then exits 0.
 for cfg in mkdocs.yml mkdocs.internal.yml; do
-  if ! out=$(mkdocs build --strict -q -f "$cfg" 2>&1); then
+  if ! out=$(NO_MKDOCS_2_WARNING=1 mkdocs build --strict -f "$cfg" 2>&1); then
     fail build "$cfg: $(printf '%s' "$out" | grep -E 'WARNING|ERROR' | head -3 | tr '\n' ' ')"
   fi
 done

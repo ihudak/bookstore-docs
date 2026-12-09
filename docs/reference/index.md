@@ -1,14 +1,16 @@
 ---
 title: Reference
-description: Exact values—configuration, CLI, data model, limits, errors.
+description: Exact values for Bookstore—the REST API of every service, configuration keys, scripts, the data model and errors.
 type: reference
 audience: user
 visibility: public
 order: 40
 ---
 
-The lookup layer. A reader arrives here knowing what they want and needing its exact name, type, default, or value.
+Look things up here when you know what you need and want its exact name, path or value.
 
-**What belongs here:** complete, structured, scannable statements of fact—tables, parameter lists, enumerations, error codes. Consistency of shape matters more than prose quality.
-
-**What does not:** narrative and advice. A reference page that explains when to use an option has become an explanation with a table in it, and the table is now harder to scan. Put the recommendation in a guide and link it.
+- [API reference](api/index.md): every endpoint of every service, with its method, path and body.
+- [Configuration](configuration.md): the config map, the agents config map, the secret and the Spring profiles.
+- [Scripts](scripts.md): the deployment and image scripts in the code repository, with their flags.
+- [Data model](data-model.md): the fields of books, clients, carts, stock, orders, ratings, payments and versions.
+- [Errors](errors.md): the HTTP status codes the services return, and what causes each.
