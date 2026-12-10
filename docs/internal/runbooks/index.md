@@ -5,6 +5,8 @@ type: how-to
 audience: engineering
 visibility: internal
 order: 30
+changelog:
+  - 2026-12-10 Noted that ratings stay when restarting ingest deletes the shop data.
 ---
 <!-- docs-visibility: internal -->
 
@@ -17,4 +19,4 @@ Each runbook says when to use it, what to check first, the steps, and how to rol
 | [Get a shell in a pod](shell-into-a-pod.md) | A service misbehaves and its logs are not enough. |
 | [Remove the app](remove-the-app.md) | Bookstore has to leave a cluster. |
 
-Restarting the `ingest` pod, which most of these do, deletes all shop data about 6 minutes later and restarts the load generator 6 minutes after that. Warn the people using the cluster first.
+Restarting the `ingest` pod, which most of these do, deletes all shop data except ratings about 6 minutes later and restarts the load generator 6 minutes after that. Warn the people using the cluster first.

@@ -5,6 +5,8 @@ type: architecture
 audience: engineering
 visibility: internal
 order: 20
+changelog:
+  - 2026-12-10 Showed that ratings calls orders, not books and clients, and that the load generator adds ratings instead of replacing them.
 ---
 <!-- docs-visibility: internal -->
 
@@ -34,14 +36,14 @@ The database names are set per service in its manifest (`DT_MYSQL_DBNAME` or `DT
 
 | Service | Owns | Calls | Called by |
 |---|---|---|---|
-| `clients` | Clients, unique by email address. | — | `carts`, `ratings`, `orders`, `ingest`, web app |
-| `books` | The catalogue, unique by ISBN, and whether each book is vendible (`published`). | — | `carts`, `storage`, `ratings`, `orders`, `ingest`, web app |
+| `clients` | Clients, unique by email address. | — | `carts`, `orders`, `ingest`, web app |
+| `books` | The catalogue, unique by ISBN, and whether each book is vendible (`published`). | — | `carts`, `storage`, `orders`, `ingest`, web app |
 | `carts` | One line per client and book. | `books`, `clients` | `ingest`, web app |
 | `storage` | One stock line per ISBN. | `books` | `orders`, `ingest`, web app |
-| `orders` | One order per client and book, and the purchase flow. | `books`, `clients`, `storage`, `payments` | `ingest`, web app |
+| `orders` | One order per client and book, and the purchase flow. | `books`, `clients`, `storage`, `payments` | `ratings`, `ingest`, web app |
 | `payments` | Nothing; forwards payments. | `dynapay` | `orders` |
 | `dynapay` | Nothing; approves or declines. | AWS Lambda, optionally | `payments` |
-| `ratings` | Ratings from 1 to 5. | `books`, `clients` | `ingest`, web app |
+| `ratings` | One rating from 1 to 5 per client and book. | `orders` | `ingest`, web app |
 | `ingest` | The load generator and the web app's settings records. | every other service | web app |
 
 ## The purchase flow
@@ -63,10 +65,10 @@ Cancelling a paid order returns the copies to `storage` and saves it as not paid
 
 1. Deletes orders, carts and stock through each service's `delete-all`, and books and clients too when the round needs more of them than it has.
 2. Creates books and clients (when deleted), then cart lines, stock, orders, and pays for a share of the orders.
-3. Replaces all ratings.
+3. Adds ratings for random pairs of client and book. `ratings` refuses each one whose client has no paid order for the book, and keeps the ratings of earlier rounds.
 
 With `continuousLoad`, rounds repeat until stopped. The generator keeps the ISBNs, email addresses and orders it created in memory, so after a restart of `ingest` it pays only orders it placed since.
 
-The `ingest` pod also runs a helper container that, about 6 minutes after the pod starts, deletes all shop data and, about 6 minutes later, starts endless generation; see [Run the load generator](../../guides/load-generator.md#when-bookstore-starts-the-generator-itself).
+The `ingest` pod also runs a helper container that, about 6 minutes after the pod starts, deletes all shop data except ratings and, about 6 minutes later, starts endless generation; see [Run the load generator](../../guides/load-generator.md#when-bookstore-starts-the-generator-itself).
 
 `GET /api/v1/version` on `ingest` collects every service's version in parallel, with a timeout, and lists a service that doesn't answer with the error as its status.

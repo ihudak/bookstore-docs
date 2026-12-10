@@ -6,6 +6,7 @@ audience: user
 visibility: public
 order: 70
 changelog:
+  - 2026-12-10 Noted that ratings stay when the shop data is deleted.
   - 2026-12-10 Reworded the step that checks service versions to match the guides.
 ---
 
@@ -50,7 +51,7 @@ kubectl logs -n bookstore <pod>
 
 ## Data I entered is gone
 
-The `ingest` pod deletes all shop data about 6 minutes after it starts, and the load generator deletes it each time it is started. See [Administration](../administration/index.md#data).
+The `ingest` pod deletes all shop data except ratings about 6 minutes after it starts, and the load generator deletes the same data each time someone starts it. See [Administration](../administration/index.md#data).
 
 ## An order or a payment is refused
 

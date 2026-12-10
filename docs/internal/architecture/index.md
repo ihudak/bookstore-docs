@@ -5,6 +5,8 @@ type: explanation
 audience: engineering
 visibility: internal
 order: 10
+changelog:
+  - 2026-12-10 Showed that ratings calls orders to check for a paid order, not books and clients.
 ---
 <!-- docs-visibility: internal -->
 
@@ -49,7 +51,7 @@ Services call each other synchronously with Spring's `RestTemplate`. Each target
 |---|---|---|
 | `carts` | `books`, `clients` | Check that the book and the client exist. |
 | `storage` | `books` | Check that the book exists. |
-| `ratings` | `books`, `clients` | Check that the book and the client exist. |
+| `ratings` | `orders` | Check that the client's email address holds a paid order for the book (`GET /api/v1/orders/findByEmail`) before saving a rating. |
 | `orders` | `books`, `clients`, `storage`, `payments` | Check the book, its price and whether it is vendible, check the client, take and return copies, pay. |
 | `payments` | `dynapay` | Forward the payment. |
 | `dynapay` | AWS Lambda, optionally | Check bank information when `DT_BANK_CHECK` is `lambda`. |
