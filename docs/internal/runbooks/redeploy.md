@@ -5,6 +5,8 @@ type: runbook
 audience: engineering
 visibility: internal
 order: 10
+changelog:
+  - 2026-12-10 Noted that ratings stay when restarting ingest deletes the shop data.
 ---
 <!-- docs-visibility: internal -->
 
@@ -17,7 +19,7 @@ order: 10
 
 1. Note what runs now: `kubectl get deployments -n bookstore -o wide`, and the versions from `curl http://kubernetes.docker.internal/api/ingest/api/v1/version`.
 2. Check the pods are healthy before you start: `kubectl get pods -n bookstore`.
-3. Warn the cluster's users: restarting `ingest` deletes all shop data about 6 minutes later.
+3. Warn the cluster's users: restarting `ingest` deletes all shop data except ratings about 6 minutes later.
 
 ## Steps
 

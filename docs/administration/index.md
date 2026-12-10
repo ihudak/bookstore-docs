@@ -5,6 +5,8 @@ type: how-to
 audience: user
 visibility: public
 order: 60
+changelog:
+  - 2026-12-10 Noted that ratings stay when the shop data is deleted, and linked to how to remove them.
 ---
 
 Bookstore has no users, roles or sign-in to manage: anyone who reaches the web app or the APIs can change any data. Run it where only the people who should use it can reach it.
@@ -25,10 +27,12 @@ The databases keep their data on persistent volume claims of 2 GiB each, so it s
 
 Data is deleted when:
 
-- the `ingest` pod starts: about 6 minutes later, it deletes all shop data, and about 6 minutes after that it starts the load generator, which keeps creating new data until stopped. See [Run the load generator](../guides/load-generator.md#when-bookstore-starts-the-generator-itself).
+- the `ingest` pod starts: about 6 minutes later, it deletes all shop data except ratings, and about 6 minutes after that it starts the load generator, which keeps creating new data until stopped. See [Run the load generator](../guides/load-generator.md#when-bookstore-starts-the-generator-itself).
 - someone starts the load generator, or selects **Clean Up** on its screen;
 - someone selects **Delete All** on a screen, or calls a `delete-all` endpoint;
 - `bash delete.sh -all` deletes the databases and their volume claims.
+
+None of these but `bash delete.sh -all` removes ratings: the **Ratings** screen has no **Delete All**, and the ratings service refuses `delete-all`. To remove ratings, see [Manage ratings](../guides/ratings.md#remove-a-rating).
 
 To redeploy the services without touching the databases, run `bash restart.sh -nodb -web`.
 
@@ -38,7 +42,7 @@ To redeploy the services without touching the databases, run `bash restart.sh -n
 2. Apply the file: `kubectl apply -f <file>`.
 3. Restart the deployments, so they read the new values: `kubectl rollout restart deployment -n bookstore`. Re-running `restart.sh` is not enough: it reapplies the manifests, and unchanged deployments keep their pods.
 
-Restarting the `ingest` pod deletes all shop data about 6 minutes later, as described in [Data](#data).
+Restarting the `ingest` pod deletes all shop data except ratings about 6 minutes later, as described in [Data](#data).
 
 A changed database user name or password takes effect only on a database created after the change. For an existing database, delete it with its data first: `kubectl delete -f databases.yaml`, then `kubectl apply -f databases.yaml`.
 

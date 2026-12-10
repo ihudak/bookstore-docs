@@ -23,10 +23,8 @@
 <path d="M300,245 L330,245 L330,230 L535,230" fill="none" stroke="#c0c0c0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow0)"/>
 <!-- web app → storage -->
 <path d="M330,245 L355,245 L355,295 L585,295" fill="none" stroke="#c0c0c0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow0)"/>
-<!-- ratings → books -->
-<path d="M305,35 L390,35 L390,110 L475,110" fill="none" stroke="#b266ff" stroke-width="1.5" marker-end="url(#arrow1)"/>
-<!-- ratings → clients -->
-<path d="M305,50 L375,50 L375,215 L535,215" fill="none" stroke="#b266ff" stroke-width="1.5" marker-end="url(#arrow1)"/>
+<!-- ratings → orders -->
+<path d="M305,50 L320,50 L320,300 L245,300 L245,325" fill="none" stroke="#b266ff" stroke-width="1.5" marker-end="url(#arrow1)"/>
 <!-- cart → books -->
 <path d="M305,125 L475,125" fill="none" stroke="#4d4dff" stroke-width="1.5" marker-end="url(#arrow2)"/>
 <!-- cart → clients -->

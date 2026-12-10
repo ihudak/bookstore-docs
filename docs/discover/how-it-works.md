@@ -4,6 +4,7 @@ description: The services that make up Bookstore, how they call each other, and 
 type: explanation
 order: 20
 changelog:
+  - 2026-12-10 Redrew the diagram of service calls to show ratings calling orders.
   - 2026-12-10 Redrew the diagram of service calls so it stays sharp at any size.
   - "2026-12-09 Corrected which services ratings calls: it now checks with orders that the client has a paid order for the book, rather than checking books and clients."
 ---
@@ -27,8 +28,6 @@ Bookstore is a set of independent services. Each one owns its own data and its o
 ## Who calls whom
 
 ![Service calls: the web app calls ratings, carts, books, clients, storage, and orders; carts calls books and clients; ratings calls orders; orders calls books, clients, storage, and payments; payments calls DynaPay, which calls the bank-information check](../assets/bookstore-services.svg)
-
-The diagram still shows `ratings` calling `books` and `clients`; `ratings` calls only `orders`.
 
 - The **web app** calls `books`, `clients`, `carts`, `storage`, `orders`, `ratings`, and `ingest` directly.
 - **`carts`** checks with `books` that the book exists and with `clients` that the client exists before saving anything.
