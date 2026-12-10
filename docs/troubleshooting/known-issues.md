@@ -3,6 +3,8 @@ title: Known issues
 description: Defects in the current Bookstore version—in the web app, the APIs and the load generator—with a workaround for each where one exists.
 type: reference
 order: 30
+changelog:
+  - 2026-12-09 Removed two rating issues that are now fixed, and added that the load generator can no longer remove ratings.
 ---
 
 These issues are open in Bookstore v1.9.0.
@@ -31,23 +33,19 @@ Without the `id`, the call returns `200` but removes nothing. **Delete All** wor
 
 **Workaround:** cancel orders through `POST /api/v1/orders/cancel`, or with **Cancel** on the **Orders** screen.
 
-## Swagger UI describes creating a rating wrongly
+## The load generator cannot remove ratings
 
-**Where:** Swagger UI of the `ratings` service, `POST /api/v1/ratings`.
+**Where:** **Clean Up** and **Generate Data** on the **Data Generator** screen, `DELETE /api/v1/ingest`, and the clean-up when the `ingest` pod starts.
 
-**What happens:** the description says the client and the book need not exist. They must both exist, or the rating is refused.
+**What happens:** ratings stay. The request to remove every rating is refused with `400`, and the generator carries on without it.
+
+**Workaround:** remove ratings one at a time with `DELETE /api/v1/ratings/{id}`, after finding their IDs with `GET /api/v1/ratings`, `/findByEmail`, or `/findByISBN`. See [Ratings API](../reference/api/ratings.md) and [Run the load generator](../guides/load-generator.md).
 
 ## Cancelling an unpaid order returns a misleading code
 
 **Where:** `POST /api/v1/orders/cancel`.
 
 **What happens:** cancelling an order that isn't paid returns `422 Unprocessable Entity`, raised as `AlreadyPaidException`, although the order is not paid.
-
-## The rating update screen says "Create Rating"
-
-**Where:** **Ratings** screen, **Update**.
-
-**What happens:** the screen's heading reads **Create Rating**, although it changes the existing rating.
 
 ## A different database user name breaks the databases
 
