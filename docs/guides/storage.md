@@ -3,9 +3,11 @@ title: Manage stock
 description: Add copies of books to Bookstore storage, sell them, and correct the quantity on hand.
 type: how-to
 order: 30
+changelog:
+  - 2026-12-10 Reworded the menu step to match the other guides.
 ---
 
-Open **Storage** in the menu. The list shows each ISBN in storage and how many copies of it are available. Orders can only be placed for copies that are in storage.
+Go to **Storage** in the menu. The list shows each ISBN in storage and how many copies of it are available. Orders can only be placed for copies that are in storage.
 
 ## Add copies
 

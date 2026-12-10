@@ -5,6 +5,8 @@ type: how-to
 audience: user
 visibility: public
 order: 70
+changelog:
+  - 2026-12-10 Reworded the step that checks service versions to match the guides.
 ---
 
 Start with the pods: most problems show there first.
@@ -44,7 +46,7 @@ kubectl logs -n bookstore <pod>
 ## The screens are empty
 
 - Right after a deployment, Bookstore is empty until you create data or the load generator starts, about 12 minutes after the `ingest` pod. See [Run the load generator](../guides/load-generator.md).
-- If a screen stays empty after that, open **Versions**. A service listed with an error instead of `OK` is not answering: check its pod.
+- If a screen stays empty after that, go to **Versions**. A service listed with an error instead of `OK` is not answering: check its pod.
 
 ## Data I entered is gone
 

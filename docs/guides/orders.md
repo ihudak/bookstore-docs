@@ -3,9 +3,11 @@ title: Place and pay for orders
 description: Place Bookstore orders, pay for them through DynaPay, cancel paid orders, and understand why an order is refused.
 type: how-to
 order: 50
+changelog:
+  - 2026-12-10 Reworded the menu step to match the other guides.
 ---
 
-Open **Orders** in the menu. The list shows each order's client email address, ISBN, quantity, price, whether it is **Paid**, and when it last changed.
+Go to **Orders** in the menu. The list shows each order's client email address, ISBN, quantity, price, whether it is **Paid**, and when it last changed.
 
 A client has one order per book. Ordering the same book again changes the existing order.
 
