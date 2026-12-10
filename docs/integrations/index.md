@@ -5,6 +5,8 @@ type: how-to
 audience: user
 visibility: public
 order: 50
+changelog:
+  - 2026-12-10 Noted that ratings stay when restarting the ingest pod deletes the shop data.
 ---
 
 Bookstore works with two outside systems, both optional: Dynatrace, which observes it, and AWS Lambda, which DynaPay can ask before approving a payment.
@@ -44,7 +46,7 @@ kubectl apply -f config_agents.yaml
 kubectl rollout restart deployment -n bookstore
 ```
 
-Restarting the `ingest` pod deletes all shop data about 6 minutes later; see [Administration](../administration/index.md#data).
+Restarting the `ingest` pod deletes all shop data except ratings about 6 minutes later; see [Administration](../administration/index.md#data).
 
 The web app always runs from its `noagent` image.
 

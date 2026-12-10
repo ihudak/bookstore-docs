@@ -4,6 +4,7 @@ description: Place Bookstore orders, pay for them through DynaPay, cancel paid o
 type: how-to
 order: 50
 changelog:
+  - 2026-12-10 Linked paying and cancelling an order to the rule that only buyers can rate a book.
   - 2026-12-10 Reworded the menu step to match the other guides.
 ---
 
@@ -39,9 +40,11 @@ Paying takes the copies out of storage and sends the payment through the `paymen
 
 Paying an order that is already paid changes nothing.
 
+A paid order is what lets the client rate the book. See [Manage ratings](ratings.md).
+
 ## Cancel a paid order
 
-Select **Cancel** in the order's row. The copies go back to storage, and the order is marked not paid again. Only paid orders can be cancelled.
+Select **Cancel** in the order's row. The copies go back to storage, and the order is marked not paid again. Only paid orders can be cancelled. After a cancellation the client can't add or change a rating of that book until the order is paid again; the existing rating stays. See [Manage ratings](ratings.md#change-a-rating).
 
 ## Change an order
 

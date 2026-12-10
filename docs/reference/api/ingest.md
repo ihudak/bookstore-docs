@@ -3,6 +3,8 @@ title: Ingest API
 description: Endpoints of the Bookstore ingest service—the load generator that fills the shop and keeps it shopping—plus the versions of all services.
 type: reference
 order: 90
+changelog:
+  - 2026-12-09 Stated that generated ratings need a paid order for the book, and that starting the generator or deleting all data leaves ratings in place.
 ---
 
 The `ingest` service is the load generator. It calls the other services' APIs to create data and to shop. Every path below is on the service itself; through the ingress, prefix it with `/api/ingest`. For the screen that drives it, see [Run the load generator](../../guides/load-generator.md).
@@ -11,17 +13,19 @@ The `ingest` service is the load generator. It calls the other services' APIs to
 
 | Method | Path | Purpose | Body / parameters |
 |---|---|---|---|
-| `POST` | `/api/v1/ingest` | Start the generator, or stop it if it is running. Starting deletes all data in every service first. | A [generator request](#generator-request) |
+| `POST` | `/api/v1/ingest` | Start the generator, or stop it if it is running. Starting deletes all data in every service first, except ratings. | A [generator request](#generator-request) |
 | `GET` | `/api/v1/ingest/status` | The generator's status, as plain text. | — |
-| `DELETE` | `/api/v1/ingest` | Delete all data in every service. If the generator is running, stop it instead and delete nothing. | — |
+| `DELETE` | `/api/v1/ingest` | Delete all data in every service except ratings. If the generator is running, stop it instead and delete nothing. | — |
 | `POST` | `/api/v1/ingest/books` | Create books only. | `numBooksVend`, `numBooksNotvend`, `numBooksRandVend`, `randomPrice` |
 | `POST` | `/api/v1/ingest/clients` | Create clients only. | `numClients` |
 | `POST` | `/api/v1/ingest/storage` | Put books into storage only. Books must exist. | `numStorage`, `numBooksPerStorage` |
 | `POST` | `/api/v1/ingest/carts` | Create cart lines only. Books and clients must exist. | `numCarts` |
-| `POST` | `/api/v1/ingest/orders` | Place orders only. Books, clients and stock must exist. | `numOrders`, `numBooksPerOrder`, `randomPrice` |
+| `POST` | `/api/v1/ingest/orders` | Place orders only. Books, clients, and stock must exist. | `numOrders`, `numBooksPerOrder`, `randomPrice` |
 | `POST` | `/api/v1/ingest/orders/submit` | Pay for orders this generator placed, picked at random. | `numSubmitOrders` |
 | `POST` | `/api/v1/ingest/orders/cancel` | Same as `/orders/submit` in this version, despite its name. | `numSubmitOrders` |
-| `POST` | `/api/v1/ingest/ratings` | Create ratings only. Books and clients must exist. | `numRatings` |
+| `POST` | `/api/v1/ingest/ratings` | Create ratings only. Books, clients, and paid orders must exist. Each rating pairs a client and a book at random, and `ratings` saves it only when that client has a paid order for that book. Refused ratings are not reported: `message` still reads `Ok`. | `numRatings` |
+
+The `ratings` service doesn't remove every rating at once, so the generator's request to remove all ratings is refused and ignored; see [Ratings API](ratings.md).
 
 Every `POST` takes the whole generator request and reads only the fields listed. Except for `/books` and `/clients`, a `POST` sent while the generator is running stops the generator and creates nothing; its `message` reads `Generation Stopped`.
 

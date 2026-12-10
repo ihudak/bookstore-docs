@@ -5,6 +5,8 @@ type: explanation
 audience: engineering
 visibility: internal
 order: 10
+changelog:
+  - 2026-12-10 Showed that ratings calls orders to check for a paid order, with its own timeouts, instead of books and clients.
 ---
 <!-- docs-visibility: internal -->
 
@@ -28,6 +30,8 @@ Each service has the same package layout under `com.dynatrace.<service>`:
 | `model/` | Entities and the local copies of other services' models. |
 | `config/` | `WebConfig`, which allows cross-origin calls from any origin with any method, so the browser can call every service directly. `ingest` adds `AsyncConfiguration` for its parallel version calls. |
 
+`ratings` has two more packages: `service/`, which holds its rating rules, and `purchase/`, which holds its client for `orders`. `config/OrdersClientConfig` sets up that client's `RestTemplate` and its timeouts.
+
 ## Request paths
 
 ```text
@@ -49,14 +53,14 @@ Services call each other synchronously with Spring's `RestTemplate`. Each target
 |---|---|---|
 | `carts` | `books`, `clients` | Check that the book and the client exist. |
 | `storage` | `books` | Check that the book exists. |
-| `ratings` | `books`, `clients` | Check that the book and the client exist. |
+| `ratings` | `orders` | Check that the client's email address holds a paid order for the book (`GET /api/v1/orders/findByEmail`) before saving a rating. |
 | `orders` | `books`, `clients`, `storage`, `payments` | Check the book, its price and whether it is vendible, check the client, take and return copies, pay. |
 | `payments` | `dynapay` | Forward the payment. |
 | `dynapay` | AWS Lambda, optionally | Check bank information when `DT_BANK_CHECK` is `lambda`. |
 | `ingest` | every other service | Create data, shop, delete data, collect versions. |
 | web app | every service except `payments` and `dynapay` | The screens. |
 
-No call sets a timeout or retries. A slow service holds its callers' threads, and a failed call usually surfaces as a `500` from the caller.
+Calls set no timeout and don't retry, with one exception: the purchase check `ratings` makes with `orders` waits at most 1 s to connect and 3 s for an answer, without retrying, and refuses the rating with `503` when `orders` can't answer; see [Error codes](../../reference/errors.md). Elsewhere, a slow service holds its callers' threads, and a failed call usually surfaces as a `500` from the caller.
 
 ## Data
 
