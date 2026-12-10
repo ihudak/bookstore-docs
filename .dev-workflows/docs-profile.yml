@@ -35,3 +35,5 @@ images:
   policy: in-repo
   root: docs/assets
   max_bytes: 307200
+documentation_paths:                    # read by the commit scan only: these count as documentation, not built work
+  - styles/config/vocabularies/Project   # Vale's project vocabulary

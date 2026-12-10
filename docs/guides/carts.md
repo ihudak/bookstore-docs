@@ -3,9 +3,11 @@ title: Manage carts
 description: Record which books Bookstore clients want, and change the quantities in their carts.
 type: how-to
 order: 40
+changelog:
+  - 2026-12-10 Reworded the menu step to match the other guides.
 ---
 
-Open **Carts** in the menu. Each line is one client's wish for one book: the client's email address, the ISBN, the quantity and when it last changed. A client has one line per book.
+Go to **Carts** in the menu. Each line is one client's wish for one book: the client's email address, the ISBN, the quantity and when it last changed. A client has one line per book.
 
 A cart does not reserve stock and does not turn into an order by itself. Orders are placed separately; see [Place and pay for orders](orders.md).
 

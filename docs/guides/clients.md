@@ -3,9 +3,11 @@ title: Manage clients
 description: Register Bookstore clients, the customer records that carts, orders and ratings belong to, and change or remove them.
 type: how-to
 order: 20
+changelog:
+  - 2026-12-10 Reworded the menu step to match the other guides.
 ---
 
-Open **Clients** in the menu (the web app opens on it). The list shows each client's first name, last name and email address.
+Go to **Clients** in the menu (the web app opens on it). The list shows each client's first name, last name and email address.
 
 Carts, orders and ratings belong to a client by email address, so register a client before you create any of them.
 
