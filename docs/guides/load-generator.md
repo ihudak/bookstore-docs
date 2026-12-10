@@ -14,7 +14,7 @@ The load generator is the `ingest` service. It creates data and shops through th
 
 ## Generate data
 
-![The Data Generator screen while it runs: the status reads Data Generation is in progress, with the Stop Generating button, the Endless Generation switch, and fields for books, clients, storage, carts, orders, and ratings](../assets/data-generator.png){ width="400" }
+![The Data Generator screen before generation starts: the Generate Data button, the Endless Generation switch, and fields for books, clients, storage, carts, orders, and ratings](../assets/data-generator.png){ width="400" }
 
 1. Set how much of each kind of data to create:
 
