@@ -7,7 +7,7 @@ changelog:
   - 2026-12-09 Removed two rating issues that are now fixed, and added that the load generator can no longer remove ratings.
 ---
 
-These issues are open in Bookstore v1.9.0.
+These issues are open in the current version of Bookstore.
 
 ## Deleting a single cart line fails
 

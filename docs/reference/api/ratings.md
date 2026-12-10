@@ -56,7 +56,7 @@ A refused `POST`, `PUT`, or `GET /api/v1/ratings/summary` answers with one of th
 | On `GET /summary`: `isbn` is empty or only spaces | `400`, `message` `isbn is required` | Nothing read. |
 | On `GET /summary`: no `isbn` parameter | `400`, standard body with no `message` | Nothing read. |
 | The email address has no paid order for the ISBN, whatever the reason | `403`, with one identical body for every reason: `message` "Only customers who have bought this book can rate it." | Nothing saved; a rating being changed stays as it was. |
-| `orders` could not answer: no connection within 1 s, no answer within 3 s, an error answer, or an answer that cannot be read | `503`, `message` "Service Unavailable" | Nothing saved. Check `DT_ORDERS_SERVER`; see [Databases and addresses](../configuration.md#databases-and-addresses). |
+| `orders` could not answer: no connection within 1 s, no answer within 3 s, an error answer other than `404`, or an answer that cannot be read | `503`, `message` "Service Unavailable" | Nothing saved. Check `DT_ORDERS_SERVER`; see [Databases and addresses](../configuration.md#databases-and-addresses). When `orders` answers `404`, `ratings` refuses the rating with `403`, as not bought. |
 
 The `400` and `404` checks run before `orders` is called. Only the refusals above that show a `message` carry one in the error body; see [Error codes](../errors.md). A `400` the table does not list, such as one for a body that is not valid JSON, keeps the standard body, as do the `404` and every other error.
 
