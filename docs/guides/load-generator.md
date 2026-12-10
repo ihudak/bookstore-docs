@@ -3,6 +3,8 @@ title: Run the load generator
 description: Fill Bookstore with generated books, clients, stock, carts, orders and ratings, keep it shopping, and check service versions.
 type: how-to
 order: 70
+changelog:
+  - 2026-12-10 Included screenshots of the Data Generator and Versions screens.
 ---
 
 The load generator is the `ingest` service. It creates data and shops through the same APIs as the web app, so every service has traffic. Open **Ingest** in the menu: the **Data Generator** screen shows the generator's status at the top.
@@ -11,6 +13,8 @@ The load generator is the `ingest` service. It creates data and shops through th
     Starting the generator first deletes every rating, order, cart, stock line, client and book in Bookstore. Do not start it on data you want to keep.
 
 ## Generate data
+
+![The Data Generator screen while it runs: the status reads Data Generation is in progress, with the Stop Generating button, the Endless Generation switch, and fields for books, clients, storage, carts, orders, and ratings](../assets/data-generator.png){ width="400" }
 
 1. Set how much of each kind of data to create:
 
@@ -73,3 +77,5 @@ Select **Clean Up** to delete all data from every service. The button is unavail
 ## Check service versions
 
 Open **Versions** in the menu. It lists every service with its version, build date, image version, status, message, the agent it runs with, and whether that agent is preloaded. Use it to confirm that a deployment runs what you expect.
+
+![The Versions screen: each service with its version, build date, image version, status, message, agent, and agent preload](../assets/services-versions.png)
