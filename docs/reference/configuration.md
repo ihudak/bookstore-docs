@@ -3,6 +3,8 @@ title: Configuration
 description: Every Bookstore configuration key—the config map, the agents config map, the secret's keys and the Spring profiles—with its meaning and shipped value.
 type: reference
 order: 20
+changelog:
+  - 2026-12-09 Noted that the ratings service checks purchases with orders through DT_ORDERS_SERVER and logs refused ratings in every Spring profile.
 ---
 
 Bookstore reads its configuration from two config maps and one secret in the `bookstore` namespace, all in the code repository's `k8s/` folder. Every service loads `bookstore-configmap` and `bookstore-secret` whole, as environment variables; the databases read their user names and passwords from the secret. Apply a change with `kubectl apply -f <file>`, then restart the deployments that read it; see [Scripts](scripts.md).
@@ -23,7 +25,7 @@ File: `k8s/configmap.yaml`.
 | `DT_BOOKS_SERVER` | The same, for `books`. | `books-svc:82` |
 | `DT_CARTS_SERVER` | The same, for `carts`. | `carts-svc:83` |
 | `DT_STORAGE_SERVER` | The same, for `storage`. | `storage-svc:84` |
-| `DT_ORDERS_SERVER` | The same, for `orders`. | `orders-svc:85` |
+| `DT_ORDERS_SERVER` | The same, for `orders`. `ratings` also uses it to check a purchase before saving a rating. If it cannot reach `orders` there, every rating write is refused `503`; if the address answers `404`, every rating is refused as not bought (`403`); see [Ratings API](api/ratings.md#refusals) and [Error codes](errors.md). `ratings` waits at most 1 s to connect and 3 s for an answer, without retrying; these limits are set in the service's own properties, not in this config map. | `orders-svc:85` |
 | `DT_PAYMENTS_SERVER` | The same, for `payments`. | `payments-svc:86` |
 | `DT_DYNAPAY_SERVER` | The same, for `dynapay`. | `dynapay-svc:87` |
 | `DT_RATINGS_SERVER` | The same, for `ratings`. | `ratings-svc:88` |
@@ -118,5 +120,7 @@ The databases take their credentials from the same keys when they are first crea
 | `prod` | `ERROR` | Each service listens on port 80 unless `DT_SERVER_PORT` is set. |
 | `stage` | `INFO` | Shipped in the config map. Port as for `prod`. |
 | `dev` | `DEBUG` | Used when `DT_BOOKSTORE_PROFILE` is not set. Each service listens on its own local port, 8081 to 8089, unless `DT_SERVER_PORT` is set. |
+
+Whatever the profile, `prod` included, `ratings` logs each rating it refuses for want of a paid order at `INFO` on the logger `com.dynatrace.ratings.refusals`, as `Rating refused: isbn=<ISBN> reason=<reason>`. The reason is `NOT_A_CUSTOMER`, `NO_ORDER_FOR_BOOK`, or `ORDER_NOT_COMPLETED`, and the entry never names the email address. Read the entries with `kubectl logs -n bookstore deployment/ratings`.
 
 Every profile exposes `/actuator/health` and `/actuator/info`, with liveness and readiness probes.

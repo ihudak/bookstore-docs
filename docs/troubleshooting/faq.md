@@ -3,6 +3,8 @@ title: Frequently asked questions
 description: Short answers to common Bookstore questions—sign-in, real payments, where data lives, running without Dynatrace, and why data disappears.
 type: how-to
 order: 20
+changelog:
+  - 2026-12-10 Noted that ratings stay when the shop data is deleted.
 ---
 
 **Do I need an account to use Bookstore?**
@@ -18,7 +20,7 @@ Yes. Deploy the `noagent` images, or set every service's agent to `none`. See [I
 Yes. Each service has its own agent setting, and the shipped configuration already mixes both.
 
 **Why did the data I entered disappear?**
-The `ingest` pod deletes all shop data about 6 minutes after it starts, and starting the load generator deletes it too. See [Administration](../administration/index.md#data).
+The `ingest` pod deletes all shop data except ratings about 6 minutes after it starts, and starting the load generator deletes the same data. See [Administration](../administration/index.md#data).
 
 **Why are there thousands of books I didn't add?**
 The load generator starts by itself about 12 minutes after the `ingest` pod starts, and keeps generating until you stop it. Select **Stop Generating** on the **Ingest** screen.
