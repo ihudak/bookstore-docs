@@ -6,7 +6,7 @@ audience: engineering
 visibility: internal
 order: 10
 changelog:
-  - 2026-12-17 Drew the request paths as a diagram instead of text.
+  - 2026-12-17 Drew the request paths as a diagram of every service, the calls between them and their database servers.
 ---
 <!-- docs-visibility: internal -->
 
@@ -35,10 +35,34 @@ Each service has the same package layout under `com.dynatrace.<service>`:
 ```mermaid
 flowchart LR
     browser([Browser]) --> ingress[Ingress]
-    ingress -- "/" --> web["web-svc:90<br/>Angular app"]
-    ingress -- "/api/#lt;svc#gt;/..." --> svc["#lt;svc#gt;-svc:8x"]
-    svc --> db[("MySQL or PostgreSQL")]
-    svc -- "RestTemplate, HTTP" --> other["Other services"]
+    ingress -- "/" --> web["web app<br/>web-svc:90"]
+    ingress -- "/api/#lt;service#gt;/" --> services
+
+    subgraph services [Services]
+        direction LR
+        subgraph onmysql [On MySQL]
+            clients["clients<br/>clients-svc:81"]
+            carts["carts<br/>carts-svc:83"]
+            ratings["ratings<br/>ratings-svc:88"]
+            payments["payments<br/>payments-svc:86"]
+            dynapay["dynapay<br/>dynapay-svc:87"]
+        end
+        subgraph onpg [On PostgreSQL]
+            books["books<br/>books-svc:82"]
+            storage["storage<br/>storage-svc:84"]
+            orders["orders<br/>orders-svc:85"]
+        end
+    end
+
+    carts --> books & clients
+    storage --> books
+    orders --> books & clients & storage & payments
+    ratings --> books & clients
+    payments --> dynapay
+    dynapay -. "bank check, optional" .-> lambda[AWS Lambda]
+
+    onmysql --> mysql[(MySQL server)]
+    onpg --> pg[(PostgreSQL server)]
 ```
 
 1. The browser loads the Angular app from `web-svc` through the ingress at `/`.
