@@ -18,7 +18,13 @@ markdown_extensions:
   # although exclude_docs below drops them from the build. Keep both halves of this pairing:
   # without the exclusion every fragment would render as a standalone page.
   - pymdownx.snippets: { base_path: [docs/_snippets] }
-  - pymdownx.superfences
+  # A ```mermaid fence becomes a diagram: Material draws it in the browser, loading
+  # Mermaid itself only on a page that has one.
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed: { alternate_style: true }
 exclude_docs: |
   internal/

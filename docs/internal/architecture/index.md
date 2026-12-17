@@ -5,6 +5,8 @@ type: explanation
 audience: engineering
 visibility: internal
 order: 10
+changelog:
+  - 2026-12-17 Drew the request paths as a diagram instead of text.
 ---
 <!-- docs-visibility: internal -->
 
@@ -30,11 +32,13 @@ Each service has the same package layout under `com.dynatrace.<service>`:
 
 ## Request paths
 
-```text
-browser ──► ingress ──► /              ──► web-svc:90     (Angular app)
-        └─► ingress ──► /api/<svc>/... ──► <svc>-svc:8x    ──► MySQL or PostgreSQL
-                                             │
-                                             └─► other services (RestTemplate, HTTP)
+```mermaid
+flowchart LR
+    browser([Browser]) --> ingress[Ingress]
+    ingress -- "/" --> web["web-svc:90<br/>Angular app"]
+    ingress -- "/api/#lt;svc#gt;/..." --> svc["#lt;svc#gt;-svc:8x"]
+    svc --> db[("MySQL or PostgreSQL")]
+    svc -- "RestTemplate, HTTP" --> other["Other services"]
 ```
 
 1. The browser loads the Angular app from `web-svc` through the ingress at `/`.
